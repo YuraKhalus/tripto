@@ -18,7 +18,7 @@ export default function SortDropdown({options}) {
        return (
             <li 
                 key={i}
-                className={`${styles['dropdown-item']} ${selected.label === list.label ? styles['active__select'] : ''}`} 
+                className={`${styles['dropdownItem']} ${selected.label === list.label ? styles['activeSelect'] : ''}`} 
                 onClick={selectSort}
                 data-value={list.value}
             >
@@ -61,9 +61,9 @@ export default function SortDropdown({options}) {
 
     return (
         <div className={styles['dropdown']}>
-            <button className={`${styles['dropdown-button']} ${disable ? styles['active__button'] : ''}`} onClick={() => setDisable(disable => !disable)}>Sort by: {selected.label} <ChevronDownSmall/></button>
+            <button className={`${styles['dropdownButton']} ${disable ? styles['activeButton'] : ''}`} onClick={() => setDisable(disable => !disable)}>Sort by: {selected.label} <ChevronDownSmall/></button>
 
-            <ul className={`${styles['dropdown-menu']} ${disable ? styles.disable : ''}`}  ref={menuRef}>
+            <ul className={`${styles['dropdownMenu']} ${disable ? styles.disable : ''}`}  ref={menuRef}>
                {lists}
             </ul>
         </div>

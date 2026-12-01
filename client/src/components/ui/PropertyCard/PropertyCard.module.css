@@ -2,10 +2,10 @@
 .card{
     display: flex;
     padding: 16px;
-    border: 1px solid #DDDFE3;
+    border: 1px solid var(--color-border);
     border-radius: 16px;
-    row-gap: 8px;
-    column-gap: 16px;
+    row-gap: var(--space-8);
+    column-gap: var(--space-16);
     width: max-content;
     transition: all 0.5s;
 }
@@ -13,26 +13,43 @@
 .card:hover{
     border: 1px solid var(--color-primary-200);
     box-shadow: 0 0 9px 0 rgba(0,87,255,.3);
-    background-color: #F4F7FE;
+    background-color: var(--background-hover-card);
+}
+
+.card:hover .titleVertical + div div:last-child {
+    background-color: var(--color-bg);
 }
 
 .cardVertical{
     flex-direction: column;
-    padding: 8px;
+    padding: var(--space-8);
+    width: 312px;
 }
 
 .cardImg{
     position: relative;
 }
 .cardImg img{
-    aspect-ratio: 5 / 5;
+    aspect-ratio: 5 / 4;
     object-fit: cover;
-    width: 280px;
+    border-radius: var(--radius-12);
 }
 .cardImg button {
     position: absolute;
     top: 8px;
     right: 16px;
+}
+
+.horizontalImg{
+    width: 280px;
+}
+
+.verticalImg img{
+    aspect-ratio: 5 / 5;
+}
+
+.miniImg img{
+    aspect-ratio: 5 / 2;
 }
 
 .hotelTitleRating{
@@ -45,17 +62,17 @@
 
 .title{
     display: flex;
-    gap: 8px;
+    gap: var(--space-8);
     align-items: center;
     flex-wrap: wrap;
-    margin-bottom: 8px;
+    margin-bottom: var(--space-8);
 }
 
 .title h2{
     color: #1f2226;
-    font-size: 28px;
-    font-family: "Roboto",sans-serif;
-    font-weight: 600;
+    font-size: var(--fs-h6);
+    font-family: var(--font);
+    font-weight: var(--fw-semibold);
     line-height: 34px;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -65,33 +82,37 @@
 }
 
 .title p{
-    color: #1f2226;
-    font-size: 14px;
-    font-family: "Roboto",sans-serif;
-    font-weight: 500;
+    color: var(--color-neutral-800);
+    font-size: var(--fs-14);
+    font-family: var(--font);
+    font-weight: var(--fw-medium);
     display: flex;
     align-items: center;
 }
 
+.titleVertical{
+    margin-bottom: var(--space-8);
+}
+
 .privateHost{
-    color: #656f81;
-    font-family: "Roboto",sans-serif;
+    color: var(--color-neutral-400);
+    font-family: var(--font);
     line-height: 24px;
-    margin-bottom: 8px;
+    margin-bottom: var(--space-8);
 }
 
 .locationInfo {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 6px;
+    gap: var(--space-8);
+    margin-bottom: var(--space-6);
     width: 80%;
 }
 .location{
-    color: #656f81;
-    font-size: 14px;
-    font-family: "Inter",sans-serif;
-    font-weight: 500;
+    color: var(--color-neutral-400);
+    font-size: var(--fs-14);
+    font-family: var(--font-inter);
+    font-weight: var(--fw-medium);
     line-height: 22px;
     display: flex;
     align-items: center;
@@ -101,50 +122,51 @@
     width: 6px;
     height: 6px;
     background-color: #B5BAC2;
-    border-radius: 50%;
+    border-radius: var(--radius-full);
     display: inline-block;
-    margin-left: 8px;
+    margin-left: var(--space-8);
 }
 .place{
-    color: #0057ff;
+    color: var(--color-primary-500);
 }
 .iconPlace::before{
     content: '';
     background: url(../../../assets/location.svg) no-repeat;
-    width: 24px;
-    height: 24px;
-    margin-right: 4px;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    margin-right: var(--color-primary-500);
 }
 .iconMetro::before{
     content: '';
     background: url(../../../assets/metro.svg) no-repeat;
     width: 16px;
     height: 16px;
-    margin-right: 8px;
+    margin-right: var(--space-8);
 }
 .iconBeach::before{
     content: '';
     background: url(../../../assets/beach.svg) no-repeat;
     width: 16px;
     height: 16px;
-    margin-right: 8px;
+    margin-right: var(--space-8);
 }
 
 .propertyInfo{
     display: flex;
-    gap: 8px;
-    margin-bottom: 8px;
+    gap: var(--space-8);
+    margin-bottom: var(--space-8);
+    flex-wrap: wrap;
 }
 .property{
     color: #1f2226;
-    font-family: "Roboto",sans-serif;
-    font-weight: 400;
+    font-family: var(--font);
+    font-weight: var(--fw-regular);
     line-height: 24px;
     display: flex;
     align-items: center;
 }
 .property:first-child{
-    font-weight: 500;
+    font-weight: --fw-medium;
 }
 
 .property:not(:last-child)::after {
@@ -152,9 +174,9 @@
     width: 6px;
     height: 6px;
     background-color: #B5BAC2;
-    border-radius: 50%;
+    border-radius: var(--radius-full);
     display: inline-block;
-    margin-left: 8px;
+    margin-left: var(--space-8);
 }
 .property:first-child::after{
     height: 100%;
@@ -164,19 +186,19 @@
 .chips{
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: var(--space-8);
 }
 .chip{
-    color: #383e48;
-    font-size: 14px;
-    font-family: "Roboto",sans-serif;
+    color: var(--color-neutral-600);
+    font-size: var(--fs-14);
+    font-family: var(--font);
     line-height: 22px;
-    padding: 5px 16px;
-    border: 1px solid #dddfe3;
-    border-radius: 24px;
+    padding: var(--space-6) var(--space-16);
+    border: 1px solid var(--color-neutral-100);
+    border-radius: var(--radius-24);
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-8);
 }
 
 .iconBread::before{
@@ -184,7 +206,7 @@
     background: url(../../../assets/bread.svg) no-repeat;
     width: 16px;
     height: 16px;
-    margin-right: 8px;
+    margin-right: var(--space-8);
 }
 
 .iconCard::before{
@@ -192,7 +214,7 @@
     background: url(../../../assets/credit-card.svg) no-repeat;
     width: 16px;
     height: 16px;
-    margin-right: 8px;
+    margin-right: var(--space-8);
 }
 
 .hotelDetails{
@@ -205,17 +227,27 @@
 }
 
 .price{
-    color: #121316;
-    font-size: 18px;
-    font-family: "Roboto",sans-serif;
-    font-weight: 500;
+    color: var(--color-neutral-900);
+    font-size: var(--fs-18);
+    font-family: var(--font);
+    font-weight: var(--fw-medium);
     line-height: 27px;
     text-align: right;
-    margin-bottom: 8px;
 }
 .lengthOfStayNumberOfGuests{
-    color: #8b94a4;
-    font-size: 14px;
-    font-family: "Roboto",sans-serif;
+    color: var(--color-neutral-300);
+    font-size: var(--fs-14);
+    font-family: var(--font);
     line-height: 20px;
+}
+
+.mdText h2{
+    font-size: var(--fs-24);
+}
+
+.smText{
+    justify-content: space-between;
+}
+.smText h2{
+    font-size: var(--fs-20);
 }

@@ -4,5 +4,5 @@
 }
 
 .active {
-    fill: #FAC91E;
+    fill: var(--color-star);
 }

@@ -1,5 +1,5 @@
 .button {
-    border-radius: 100%;
+    border-radius: var(--radius-full);
     background-color: var(--color-bg);
     width: 32px;
     height: 32px;
@@ -18,6 +18,6 @@
 }
 
 .active path{
-    fill: #FF3B3B;
-    stroke: #00000000;
+    fill: var(--color-error-500);
+    stroke: var(--color-clear);
 }

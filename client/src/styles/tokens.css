@@ -59,7 +59,9 @@
   --color-bg: #ffffff;
   --color-bg-soft: var(--color-primary-50);
   --color-bg-disabled: var(--color-neutral-50);
-
+  --color-clear: #00000000;
+  --background-hover-card: #F4F7FE;
+  --color-star: #FAC91E;
   /* ---------- Типографіка ----------
      У Figma ~30 текстових стилів, але унікальних розмірів лише 14, тому токени —
      шкала розмірів + ваги + висоти рядка. Стиль з Figma = комбінація трьох токенів:
@@ -85,6 +87,7 @@
      Приклад (Body / Small / Medium):
        font-size: var(--fs-14); font-weight: var(--fw-medium); line-height: var(--lh-body); */
   --font: 'Roboto', system-ui, sans-serif;
+  --font-inter: 'Inter', system-ui, sans-serif
 
   --fw-light: 300;
   --fw-regular: 400;
@@ -122,9 +125,13 @@
   --radius-full: 999px; /* круглі кнопки, аватари, пілюлі */
 
   /* ---------- Відступи (Spacing) ---------- */
+  --space-6: 6px;
   --space-8: 8px;
+  --space-14: 14px;
   --space-16: 16px;
+  --space-20: 20px;
   --space-24: 24px;
+  --space-30: 30px;
   --space-32: 32px;
   --space-40: 40px;
   --space-64: 64px;
