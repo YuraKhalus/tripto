@@ -1,4 +1,18 @@
+.modal_window_dataRange_wrapper {
+    position: absolute;
+    top: 0%;
+    left: 25%;
+    transform: translateX(-50%);
+    transform: translateY(25%);
+    z-index: 2;
+}
+
+.modal_window_dataRange_closed {
+    display: none;
+}
+
 .modal_window_dataRange {
+    background-color: white;
     position: relative;
     width: 884px;
     box-shadow: 0px 2px 20px 0px #0000001F;
@@ -27,7 +41,7 @@
 .dataRange_title_button_date{
     margin: 4px;
     border-radius: var(--radius-24);
-    background-color: rgba(255, 0, 0, 0);
+    background-color: rgb(255, 255, 255);
     padding: var(--space-8) var(--space-16)  var(--space-8) var(--space-16);
     border: none;
     cursor: pointer;
@@ -59,7 +73,7 @@
     font-size: var(--fs-14);
     line-height: 22px;
     border-radius: var(--radius-24);
-    background-color: #00000000;
+    background-color: #ffffff;
     cursor: pointer;
 }
 
@@ -75,7 +89,4 @@
     position: absolute;
     right: var(--space-24);
     top: var(--space-24);
-}
-.cross:hover svg {
-    
 }

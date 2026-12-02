@@ -4,7 +4,7 @@ import DateRangePickerButton from "./DateRangePickerButton";
 import { useState } from "react";
 import Cross from "../../icons/Cross";
 
-export default function DateRangePicker({value = {checkIn: null, checkOut: null}, onChange = null, minDate = new Date()}) {
+export default function DateRangePicker({value = {checkIn: null, checkOut: null}, onChange = null, minDate = new Date(), isClosed, onClick}) {
     const [selectedDuration, setSelectedDuration] = useState("Exact Day")
     const [plusDay, setPlusDay] = useState(1);
     const { checkIn, checkOut } = value;
@@ -24,7 +24,8 @@ export default function DateRangePicker({value = {checkIn: null, checkOut: null}
     ];
 
     return (
-        <>
+        <div className={`${isClosed ? styles.modal_window_dataRange_closed : styles.modal_window_dataRange_wrapper}`}>
+
             <div className={styles.modal_window_dataRange}>
                 <h4 className={styles.dataRange_title}>
                     <div className={styles.dataRange_title_container}>
@@ -51,9 +52,9 @@ export default function DateRangePicker({value = {checkIn: null, checkOut: null}
                     ))}
                 </div>
                 
-                <div className={styles.cross}><Cross size={20} /></div>
+                <div onClick={onClick} className={styles.cross}><Cross size={20} /></div>
             </div>
-        </>
+        </div>
     )
     
 }
