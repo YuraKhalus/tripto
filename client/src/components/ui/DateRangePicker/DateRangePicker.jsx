@@ -1,7 +1,7 @@
 import styles from "./DateRangePicker.module.css"
 import CalendarMonth from "../CalendarMonth/CalendarMonth";
 import DateRangePickerButton from "./DateRangePickerButton";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 export default function DateRangePicker({value = {checkIn: null, checkOut: null}, onChange = null, minDate = new Date()}) {
     const [selectedDuration, setSelectedDuration] = useState("Exact Day")
@@ -34,8 +34,8 @@ export default function DateRangePicker({value = {checkIn: null, checkOut: null}
                 </h4>
 
                 <div className={styles.dataRange_calendars_container}>
-                    <CalendarMonth size="sm" checkIn={checkIn} checkOn={checkOut} minDate={minDate} windowLength={plusDay} type="rangePicker"/>
-                    <CalendarMonth size="sm" checkIn={checkIn} checkOn={checkOut} minDate={minDate}  />
+                    <CalendarMonth size="sm" checkIn={checkIn} checkOn={checkOut} minDate={minDate} windowLength={plusDay} isRangePicker={true}/>
+                    <CalendarMonth size="sm" checkIn={checkIn} checkOn={checkOut} minDate={minDate} windowLength={plusDay} isRangePicker={true}/>
                 </div>
 
                 <div className={styles.dataRange_changeButtons_container}>
