@@ -1,25 +1,29 @@
 import styles from "./DateRangePicker.module.css"
 import CalendarMonth from "../CalendarMonth/CalendarMonth";
 import DateRangePickerButton from "./DateRangePickerButton";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function DateRangePicker({value = {checkIn: null, checkOut: null}, onChange = null, minDate = new Date()}) {
     const [selectedDuration, setSelectedDuration] = useState("Exact Day")
-
+    const [plusDay, setPlusDay] = useState(1);
     const { checkIn, checkOut } = value;
 
+    const handleClick = (option) => {
+        setSelectedDuration(option.text)
+        setPlusDay(option.plusDay)
+    }
+
+
     const DURATION_OPTIONS = [
-        { text: "Exact Day" },
-        { text: "1 Days", size: 16 },
-        { text: "2 Days", size: 16 },
-        { text: "3 Days", size: 16 },
-        { text: "4 Days", size: 16 },
+        { text: "Exact Day", plusDay: 1 },
+        { text: "1 Days", size: 16, plusDay: 2 },
+        { text: "2 Days", size: 16, plusDay: 3 },
+        { text: "3 Days", size: 16, plusDay: 4 },
+        { text: "7 Days", size: 16, plusDay: 8 },
     ];
 
     return (
         <>
-        
-        
             <div className={styles.modal_window_dataRange}>
                 <h4 className={styles.dataRange_title}>
                     <div className={styles.dataRange_title_container}>
@@ -30,8 +34,8 @@ export default function DateRangePicker({value = {checkIn: null, checkOut: null}
                 </h4>
 
                 <div className={styles.dataRange_calendars_container}>
-                    <CalendarMonth size="sm" checkIn={checkIn} checkOn={checkOut} minDate={minDate}/>
-                    <CalendarMonth size="sm" checkIn={checkIn} checkOn={checkOut} minDate={minDate}/>
+                    <CalendarMonth size="sm" checkIn={checkIn} checkOn={checkOut} minDate={minDate} windowLength={plusDay} type="rangePicker"/>
+                    <CalendarMonth size="sm" checkIn={checkIn} checkOn={checkOut} minDate={minDate}  />
                 </div>
 
                 <div className={styles.dataRange_changeButtons_container}>
@@ -41,7 +45,7 @@ export default function DateRangePicker({value = {checkIn: null, checkOut: null}
                             text={option.text}
                             size={option.size}
                             isActive={selectedDuration === option.text}
-                            onClick={() => setSelectedDuration(option.text)}
+                            onClick={() => handleClick(option)}
                         />
                     ))}
                 </div>
