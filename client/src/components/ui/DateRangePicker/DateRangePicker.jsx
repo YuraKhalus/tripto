@@ -2,6 +2,7 @@ import styles from "./DateRangePicker.module.css"
 import CalendarMonth from "../CalendarMonth/CalendarMonth";
 import DateRangePickerButton from "./DateRangePickerButton";
 import { useState } from "react";
+import Cross from "../../icons/Cross";
 
 export default function DateRangePicker({value = {checkIn: null, checkOut: null}, onChange = null, minDate = new Date()}) {
     const [selectedDuration, setSelectedDuration] = useState("Exact Day")
@@ -50,6 +51,7 @@ export default function DateRangePicker({value = {checkIn: null, checkOut: null}
                     ))}
                 </div>
                 
+                <div className={styles.cross}><Cross size={20} /></div>
             </div>
         </>
     )
