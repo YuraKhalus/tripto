@@ -1,21 +1,35 @@
+import { useState } from "react";
 import Minus from "../../icons/Minus";
 import Plus from "../../icons/Plus";
+import styles from "./GuestCounter.module.css";
 
-export default function GuestNumber({label, hint}) {
+export default function GuestNumber({label, hint, min = 0, max = 16}) {
+    const [count, setCounter] = useState(0)
+
+    const handleCount = (symbol) => {
+        if (count + symbol <= max && count + symbol >= min) {
+            setCounter(count + symbol);
+        }
+    }
+
     return (
         <>
     
-            <div className="guest_block">
+            <div className={styles.guest_block}>
                 <div className="guest_left">
                     <div className="guest_description">
                         <h3 className="guest_label">{label}</h3>
                         <p className="guest_hint">{hint}</p>
                     </div>
                 </div>
-                <div className="guest_right">
-                    <Minus/>
-                        <span className="guest_number">1</span>
-                    <Plus/>
+                <div className={styles.guest_right}>
+                    <span onClick={() => handleCount(-1)} className={` ${styles.icon} ${count == min ? styles.disabled : null}`}>
+                        <Minus color={count == min ? "var(--color-neutral-300)" :"var(--color-primary-500)"}/>
+                    </span>
+                    <span className="guest_number">{count}</span>
+                    <span onClick={() => handleCount(1)} className={` ${styles.icon} ${count == max ? styles.disabled : null}`}>
+                        <Plus color={count == max ? "var(--color-neutral-300)" :"var(--color-primary-500)"}/>
+                    </span>
                 </div>
             </div>
         
