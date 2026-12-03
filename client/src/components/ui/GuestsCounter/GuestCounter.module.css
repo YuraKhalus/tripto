@@ -1,4 +1,16 @@
+.guests_wrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: calc(100% - 32px);
+    max-width: 317px;
+    z-index: 2;
+}
+
 .guests {
+    background-color: white;
+    position: relative;
     max-width: 317px;
     border-radius: var(--radius-16);
     box-shadow: 0px 2px 20px 0px #0000001F;
@@ -62,11 +74,34 @@
     margin-top: var(--space-24);
 }
 
+
 .addRoom > span {
     font-weight: var(--fw-regular);
     font-size: var(--fs-16);
 }
 
+.addRoom:hover {
+    color: white;
+    background-color: var(--color-primary-500);
+}
+
+.addRoom:hover svg,
+.addRoom:hover svg path {
+    fill: white;
+    stroke: white;
+}
+
 .disabled {
     border-color: var(--color-neutral-100);
+}
+
+.cross {
+    cursor: pointer;
+    position: absolute;
+    right: 18px;
+    top: 14px;
+}
+
+.closed {
+    display: none;
 }

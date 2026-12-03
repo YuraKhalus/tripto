@@ -1,8 +1,8 @@
 .modal_window_dataRange_wrapper {
     position: absolute;
-    top: 0;
+    top: 50%;
     left: 50%;
-    transform: translate(-50%, 25%);
+    transform: translate(-50%, -50%);
     width: calc(100% - 32px);
     max-width: 884px;
     z-index: 2;
