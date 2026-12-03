@@ -13,7 +13,7 @@ export default function GuestsCounter({min, max,}) {
                 <GuestNumber label="Children" hint="Age 0 to 17"/>
                 <GuestNumber label="Pets"/>
             </div>
-            <button className="addRoom">
+            <button className={styles.addRoom}>
                 <Plus color="var(--color-primary-500)"/>
                 <span>Add Room</span>
             </button>
