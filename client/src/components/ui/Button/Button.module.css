@@ -1,0 +1,80 @@
+.button {
+    display: inline-flex; align-items: center;
+    justify-content: center; gap: 6px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    font-weight: 500; line-height: 1;
+    white-space: nowrap; cursor: pointer;
+    transition: background-color .15s, color .15s;
+   }
+   .blue {
+    --c: var(--color-primary);
+    --c-hover: var(--color-primary-hover);
+    --c-active: var(--color-primary-light);
+    --c-soft: var(--color-primary-soft);
+   }
+   .dark {
+    --c: var(--color-dark);
+    --c-hover: var(--color-dark-hover);
+    --c-active: var(--color-dark-active);
+    --c-soft: var(--color-disabled-bg);
+   }
+   .primary 
+   { background: var(--c); 
+    color: #fff; 
+}
+.primary:hover {
+     background: var(--c-hover); 
+    }
+.primary:active { 
+    background: var(--c-active); 
+}
+.secondary { 
+    background: var(--color-bg);
+    border-color: var(--c);
+     color: var(--c); 
+    }
+.secondary:hover { 
+    background: var(--c-soft); 
+}
+.text { 
+    background: transparent; 
+    color: var(--c); 
+}
+.text:hover { 
+    background: var(--c-soft); 
+}
+.xs { height: 24px; 
+    padding: 0 8px; 
+    font-size: 10px; 
+}
+.sm { height: 28px; 
+    padding: 0 12px; 
+    font-size: 12px; 
+}
+.md { height: 32px; 
+    padding: 0 16px; 
+    font-size: 14px; 
+}
+.lg { height: 40px; 
+    padding: 0 20px; 
+    font-size: 16px; 
+}
+.iconOnly { padding: 0; 
+    aspect-ratio: 1;
+    border-radius: var(--radius-full); 
+}
+.button:focus-visible { 
+    outline: 2px solid var(--color-primary);
+        outline-offset: 2px; }
+
+.button:disabled { 
+    background: var(--color-disabled-bg);
+    border-color: transparent; 
+    color: var(--color-disabled);
+    cursor: not-allowed; }
+
+.loading:disabled { 
+    background: var(--c-soft); 
+    color: var(--c);
+    cursor: progress; }
