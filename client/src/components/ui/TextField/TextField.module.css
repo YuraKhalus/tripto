@@ -11,16 +11,16 @@
     display: inline-flex;
     align-items: center;
     gap: 2px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--color-dark);
-    line-height: 1.3;
+    font-size: var(--fs-14);
+    font-weight: var(--fw-medium);
+    color: var(--color-neutral-800);
+    line-height: var(--lh-heading);
     user-select: none;
 }
 
 .requiredAsterisk {
-    color: var(--color-error);
-    font-weight: 600;
+    color: var(--color-error-500);
+    font-weight: var(--fw-semibold);
 }
 
 .inputWrapper {
@@ -30,20 +30,20 @@
     width: 100%;
     background-color: var(--color-bg);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+    border-radius: var(--radius-8);
+    transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
     box-sizing: border-box;
 }
 
 /* Hover state */
 .inputWrapper:hover:not(.disabled):not(.error):not(.success) {
-    border-color: var(--color-border-hover);
+    border-color: var(--color-neutral-300);
 }
 
 /* Focus-within state */
 .inputWrapper:focus-within:not(.disabled):not(.error):not(.success) {
-    border-color: var(--color-primary);
-    outline: 2px solid var(--color-primary);
+    border-color: var(--color-primary-500);
+    outline: 2px solid var(--color-primary-500);
     outline-offset: 2px;
 }
 
@@ -52,24 +52,24 @@
     min-height: 36px;
     padding: 0 10px;
     gap: 6px;
-    font-size: 13px;
-    border-radius: var(--radius-sm);
+    font-size: var(--fs-12);
+    border-radius: var(--radius-4);
 }
 
 .size_md {
     min-height: 44px;
     padding: 0 14px;
-    gap: 8px;
-    font-size: 14px;
-    border-radius: var(--radius-md);
+    gap: var(--space-8);
+    font-size: var(--fs-14);
+    border-radius: var(--radius-8);
 }
 
 .size_lg {
     min-height: 52px;
-    padding: 0 16px;
+    padding: 0 var(--space-16);
     gap: 10px;
-    font-size: 16px;
-    border-radius: var(--radius-lg);
+    font-size: var(--fs-16);
+    border-radius: var(--radius-12);
 }
 
 /* Native input reset */
@@ -85,7 +85,7 @@
     font-family: inherit;
     font-size: inherit;
     color: var(--color-text);
-    line-height: 1.5;
+    line-height: var(--lh-body);
     box-sizing: border-box;
 }
 
@@ -106,57 +106,57 @@
 
 /* Error state */
 .error {
-    border-color: var(--color-error);
-    background-color: var(--color-error-soft);
+    border-color: var(--color-error-500);
+    background-color: var(--color-error-100);
 }
 
 .error:focus-within {
-    border-color: var(--color-error);
-    outline: 2px solid var(--color-error);
+    border-color: var(--color-error-500);
+    outline: 2px solid var(--color-error-500);
     outline-offset: 2px;
 }
 
 /* Success state */
 .success {
-    border-color: var(--color-success);
-    background-color: var(--color-success-soft);
+    border-color: var(--color-success-500);
+    background-color: var(--color-success-100);
 }
 
 .success:focus-within {
-    border-color: var(--color-success);
-    outline: 2px solid var(--color-success);
+    border-color: var(--color-success-500);
+    outline: 2px solid var(--color-success-500);
     outline-offset: 2px;
 }
 
 /* Disabled state */
 .disabled {
-    background-color: var(--color-disabled-bg);
+    background-color: var(--color-bg-disabled);
     border-color: var(--color-border);
     cursor: not-allowed;
     opacity: 0.7;
 }
 
 .disabled .input {
-    color: var(--color-disabled);
+    color: var(--color-text-disabled);
     cursor: not-allowed;
 }
 
 .disabled .leftIcon,
 .disabled .rightIcon {
-    color: var(--color-disabled);
+    color: var(--color-text-disabled);
 }
 
 /* Helper and Error text below input */
 .helperText {
-    font-size: 12px;
+    font-size: var(--fs-12);
     color: var(--color-text-muted);
-    line-height: 1.4;
+    line-height: var(--lh-caption);
     margin-top: 2px;
 }
 
 .errorText {
-    font-size: 12px;
-    color: var(--color-error);
-    line-height: 1.4;
+    font-size: var(--fs-12);
+    color: var(--color-error-500);
+    line-height: var(--lh-caption);
     margin-top: 2px;
 }

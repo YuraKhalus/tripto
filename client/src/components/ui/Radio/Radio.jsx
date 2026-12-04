@@ -21,11 +21,11 @@ import styles from './Radio.module.css';
  *
  * Стани:
  * - unchecked (невибраний: border: var(--color-border), background: var(--color-bg))
- * - hover (border-color: var(--color-primary))
- * - focus-visible (outline: 2px solid var(--color-primary); outline-offset: 2px)
- * - checked (вибраний: border-color: var(--color-primary), активна точка всередині)
+ * - hover (border-color: var(--color-primary-500))
+ * - focus-visible (outline: 2px solid var(--color-primary-500); outline-offset: 2px)
+ * - checked (вибраний: border-color: var(--color-primary-500), активна точка всередині)
  * - disabled unchecked / checked (cursor: not-allowed, opacity: 0.6)
- * - error (border-color: var(--color-error), повідомлення про помилку знизу)
+ * - error (border-color: var(--color-error-500), повідомлення про помилку знизу)
  */
 export function Radio({
     label,

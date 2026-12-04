@@ -24,10 +24,10 @@ import styles from './Tabs.module.css';
  *
  * Стани вкладки:
  * - default (color: var(--color-text-muted), transparent bottom border)
- * - hover (color: var(--color-primary-hover), border-color: var(--color-border))
- * - focus-visible (outline: 2px solid var(--color-primary); outline-offset: 2px)
- * - active (selected: color: var(--color-primary), border-bottom: 2px solid var(--color-primary))
- * - disabled (color: var(--color-disabled), cursor: not-allowed, opacity: 0.5)
+ * - hover (color: var(--color-primary-600), border-color: var(--color-neutral-300))
+ * - focus-visible (outline: 2px solid var(--color-primary-500); outline-offset: 2px)
+ * - active (selected: color: var(--color-primary-500), border-bottom: 2px solid var(--color-primary-500))
+ * - disabled (color: var(--color-text-disabled), cursor: not-allowed, opacity: 0.5)
  */
 export function Tabs({
     items = [],

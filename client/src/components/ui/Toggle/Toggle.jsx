@@ -24,9 +24,9 @@ import styles from './Toggle.module.css';
  *
  * Стани:
  * - off (вимкнений: background: var(--color-border), повзунок зліва)
- * - hover (border-color / фонове затемнення)
- * - focus-visible (outline: 2px solid var(--color-primary); outline-offset: 2px)
- * - on (увімкнений: background: var(--color-primary), повзунок справа)
+ * - hover (фонове затемнення: var(--color-neutral-300) / var(--color-primary-600))
+ * - focus-visible (outline: 2px solid var(--color-primary-500); outline-offset: 2px)
+ * - on (увімкнений: background: var(--color-primary-500), повзунок справа)
  * - disabled off / on (cursor: not-allowed, opacity: 0.5)
  */
 export function Toggle({

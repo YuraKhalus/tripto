@@ -32,12 +32,12 @@ import styles from './TextField.module.css';
  *
  * Стани:
  * - default (звичайний, border: var(--color-border))
- * - hover (border-color: var(--color-border-hover))
- * - focus (border-color: var(--color-primary), focus-visible ring)
+ * - hover (border-color: var(--color-neutral-300))
+ * - focus (border-color: var(--color-primary-500), focus-visible ring)
  * - filled (із введеним текстом)
- * - success (border-color: var(--color-success), background-color: var(--color-success-soft))
- * - error (border-color: var(--color-error), background-color: var(--color-error-soft), повідомлення про помилку знизу)
- * - disabled (cursor: not-allowed, background-color: var(--color-disabled-bg), color: var(--color-disabled))
+ * - success (border-color: var(--color-success-500), background-color: var(--color-success-100))
+ * - error (border-color: var(--color-error-500), background-color: var(--color-error-100), повідомлення про помилку знизу)
+ * - disabled (cursor: not-allowed, background-color: var(--color-bg-disabled), color: var(--color-text-disabled))
  */
 export function TextField({
     label,
