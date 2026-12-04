@@ -7,10 +7,14 @@ export function Layout() {
     return (
         <div className={styles.layout}>
             <Header />
-            <main className={styles.main}>
+
+            <main className={styles.hiddenPreview}>
                 <Outlet />
             </main>
-            <Footer />
+
+            <div className={styles.hiddenPreview}>
+                <Footer />
+            </div>
         </div>
     );
 }

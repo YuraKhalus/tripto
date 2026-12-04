@@ -6,3 +6,6 @@
 .main{
     flex: 1;
 }
+.hiddenPreview {
+    display: none;
+}
