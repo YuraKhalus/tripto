@@ -5,7 +5,8 @@ import { getListings } from '../../api/listings.js';
 
 export function SearchPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const page = Number(searchParams.get('page') || 1);
+  const rawPage = Number(searchParams.get('page'));
+  const page = Number.isInteger(rawPage) && rawPage >= 1 ? rawPage : 1;
 
   const { data, isPending, isError, error, isFetching } = useQuery({
     queryKey: ['listings', page],
@@ -18,11 +19,21 @@ export function SearchPage() {
 
   const { data: listings, meta } = data;
 
+  if (listings.length === 0) {
+    return (
+      <section>
+        <h1>Нічого не знайдено</h1>
+        <p>Спробуйте змінити параметри пошуку.</p>
+        <Link to="/search">Скинути параметри пошуку</Link>
+      </section>
+    );
+  }
+
   return (
     <section>
       <h1>Сторінка пошуку: знайдено {meta.total} результатів</h1>
 
-      <ul className="">
+      <ul style={{ opacity: isFetching ? 0.5 : 1 }}>
         {listings.map((listing) => (
           <li key={listing.id}>
             <Link to={`/listings/${listing.id}`}>
@@ -34,13 +45,11 @@ export function SearchPage() {
         ))}
       </ul>
       <div className="pagination">
-        <button disabled={page <= 1} onClick={() => setSearchParams({ page: page - 1 })}>
+        <button disabled={isFetching || page <= 1} onClick={() => setSearchParams({ page: page - 1 })}>
           Назад
         </button>
-        <span>
-          {page}/{meta.totalPages}
-        </span>
-        <button disabled={page >= meta.totalPages} onClick={() => setSearchParams({ page: page + 1 })}>
+        <span>{isFetching ? '...' : `${page}/${meta.totalPages}`}</span>
+        <button disabled={isFetching || page >= meta.totalPages} onClick={() => setSearchParams({ page: page + 1 })}>
           Далі
         </button>
       </div>

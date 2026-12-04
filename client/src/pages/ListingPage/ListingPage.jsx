@@ -8,7 +8,7 @@ export function ListingPage() {
   const { data, isPending, isError, error } = useQuery({
     queryKey: ['listing', id],
     queryFn: () => getListing(id),
-    retry: (count, err) => err.status >= 500 && count < 3,
+    retry: (count, err) => (!err.status || err.status >= 500) && count < 3,
   });
 
   if (isPending) return <p>Завантаження...</p>;
