@@ -26,7 +26,7 @@ const fakeListing = {
   price: '120.00', // Prisma Decimal у JSON — рядок
   rating: 4.8,
   reviewsCount: 57,
-  latitude: 41.40,
+  latitude: 41.4,
   longitude: 2.15,
 };
 
@@ -41,7 +41,7 @@ const expectedCard = {
   price: 120,
   rating: 4.8,
   reviewsCount: 57,
-  location: { lat: 41.40, lng: 2.15 },
+  location: { lat: 41.4, lng: 2.15 },
 };
 
 const fakeHost = {

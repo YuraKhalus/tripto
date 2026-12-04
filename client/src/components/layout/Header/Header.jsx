@@ -1,3 +1,4 @@
+
 import Logo from '../../../assets/Logo.svg';
 import AvatarImage from '../../../assets/Avatar.svg';
 import styles from './Header.module.css';
@@ -98,3 +99,8 @@ export function Header() {
         </div>
     );
 }
+=======
+export function Header() {
+  return <p>Header</p>;
+}
+
