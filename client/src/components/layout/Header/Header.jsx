@@ -37,6 +37,15 @@ function Brand() {
     );
 }
 
+function Navigation() {
+    return (
+        <nav className={styles.navigation}>
+            <Link to="/">Home</Link>
+            <Link to="/search">Search</Link>
+        </nav>
+    );
+}
+
 function Actions({ loggedIn }) {
     return (
         <div className={styles.actions}>
@@ -80,6 +89,8 @@ function HeaderRow({ search = false, loggedIn = false }) {
     return (
         <header className={styles.header}>
             <Brand />
+
+            <Navigation />
 
             {search && <SearchBar />}
 
