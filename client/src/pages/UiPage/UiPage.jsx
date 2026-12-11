@@ -1,4 +1,4 @@
-import ButtonLike from '../../components/ui//ButtonLike/ButtonLike'
+import FavoriteButton from '../../components/ui//FavoriteButton/FavoriteButton'
 import RatingScore from '../../components/ui/RatingScore/RatingScore'
 import RatingStars from '../../components/ui/RatingStars/RatingStars'
 import PropertyCard from '../../components/ui/PropertyCard/PropertyCard'
@@ -117,8 +117,8 @@ export function UiPage() {
           <RatingScore score={5} reviewsCount={100} layout={'inline'} revert={'reverse'} ratingSize='sm'/>
         </div>
 
-        <ButtonLike active={false}/>
-        <ButtonLike active={true}/>
+        <FavoriteButton active={false}/>
+        <FavoriteButton active={true}/>
 
         <div style={{display: 'flex', flexDirection: 'column', gap: '15px', marginBlock: '20px'}}>
           <PropertyCard listing={dataForPropertyCard[0]} layout='horizontal' isFavorite={false} starType = 'full' imgType = 'default'/>

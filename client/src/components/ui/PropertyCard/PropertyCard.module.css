@@ -151,6 +151,10 @@
     margin-right: var(--space-8);
 }
 
+.rate{
+    display: flex;
+}
+
 .propertyInfo{
     display: flex;
     gap: var(--space-8);

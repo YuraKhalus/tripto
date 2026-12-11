@@ -1,4 +1,4 @@
-import ButtonLike from '../ButtonLike/ButtonLike'
+import FavoriteButton from '../FavoriteButton/FavoriteButton'
 import RatingScore from '../RatingScore/RatingScore'
 import RatingStars from '../RatingStars/RatingStars'
 
@@ -14,13 +14,13 @@ export default function PropertyCard({listing, layout = 'horizontal', badge, isF
             <Link className={`${styles.card} ${styles.cardVertical}`} to={`/listings/${id}`}>
                 <div className={`${styles.cardImg} ${styles.verticalImg} ${imgType === 'miniImg' ? styles.miniImg : ''}`}>
                     <img src={pictureUrl} alt="Image rooms" />
-                    <ButtonLike active={isFavorite}/>
+                    <FavoriteButton active={isFavorite}/>
                 </div>
                 <div className={styles.cardDetails}>
                     <div>
                         <div className={`${styles.title} ${styles.titleVertical} ${starType === 'full' ? styles.mdText : styles.smText}`}>
                             <h2>{name}</h2>
-                            {starType === 'full' ? <RatingStars value={rating} size='md'/> : <div>{Math.round(+rating)}<RatingStars value={1}/></div>}
+                            {starType === 'full' ? <RatingStars value={rating} size='md'/> : <div className='rate'>{Math.round(+rating)}<RatingStars value={1}/></div>}
                         </div>
 
                         <RatingScore score={rating} reviewsCount={reviewsCount} layout='inline' revert='reverse' ratingSize='sm'/>
@@ -45,7 +45,7 @@ export default function PropertyCard({listing, layout = 'horizontal', badge, isF
         <Link className={styles.card} to={`/listings/${id}`}>
             <div className={`${styles.cardImg} ${styles.horizontalImg}`}>
                 <img src={pictureUrl} alt="Image rooms" />
-                <ButtonLike active={isFavorite}/>
+                <FavoriteButton active={isFavorite}/>
             </div>
             <div className={styles.cardDetails}>
                 <div className={styles.hotelTitleRating}>
@@ -63,7 +63,7 @@ export default function PropertyCard({listing, layout = 'horizontal', badge, isF
                         </div>
                     </div>
 
-                    <RatingScore score={rating} reviewsCount={160}/>
+                    <RatingScore score={rating} reviewsCount={reviewsCount}/>
                 </div>
 
                 <div className={styles.hotelDetails}>
