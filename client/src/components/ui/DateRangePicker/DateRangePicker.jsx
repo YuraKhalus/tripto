@@ -36,8 +36,8 @@ export default function DateRangePicker({value = {checkIn: null, checkOut: null}
                 </h4>
 
                 <div className={styles.dataRange_calendars_container}>
-                    <CalendarMonth size="sm" checkIn={checkIn} checkOn={checkOut} minDate={minDate} windowLength={plusDay} isRangePicker={true}/>
-                    <CalendarMonth size="sm" checkIn={checkIn} checkOn={checkOut} minDate={minDate} windowLength={plusDay} isRangePicker={true}/>
+                    <CalendarMonth size="sm" checkIn={checkIn} checkOn={checkOut} minDate={minDate} windowLength={plusDay}/>
+                    <CalendarMonth size="sm" checkIn={checkIn} checkOn={checkOut} minDate={minDate} windowLength={plusDay}/>
                 </div>
 
                 <div className={styles.dataRange_changeButtons_container}>
