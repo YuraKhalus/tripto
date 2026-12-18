@@ -4,27 +4,36 @@ import { parsePagination, buildMeta } from '../utils/pagination.js';
 import { parseLimit } from '../utils/limit.js';
 import { cardSelect, toListingCard, toListingDetails } from '../mappers/listing.js';
 import { toReview } from '../mappers/review.js';
+import { buildListingFilters } from '../utils/listingsFilter.js';
 
 export const listingsRouter = Router();
 
 // GET /api/listings?page=1&limit=20
 listingsRouter.get('/', async (req, res) => {
+  let where;
+
+  try {
+    where = buildListingFilters(req.query);
+  } catch (err) {
+    return res.status(400).json({ error: err.message });
+  }
   const { page, limit, skip, take } = parsePagination(req.query);
 
   // Два запити паралельно: сторінка даних + загальна кількість
   const [listings, total] = await Promise.all([
     prisma.listing.findMany({
+      where,
       select: cardSelect,
       orderBy: { id: 'asc' },
       skip,
       take,
     }),
-    prisma.listing.count(),
+    prisma.listing.count({ where }),
   ]);
 
   res.json({
-    data: listings.map(toListingCard),
     meta: buildMeta({ page, limit, total }),
+    data: listings.map(toListingCard),
   });
 });
 
