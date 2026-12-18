@@ -1,0 +1,329 @@
+.footer {
+    width: 100%;
+    background: #0e0f12;
+    color: #d1d1d4;
+    font-family: Arial, sans-serif;
+    padding: 16px 0 0;
+    box-sizing: border-box;
+}
+
+.container {
+    width: calc(100% - 80px);
+    max-width: 970px;
+    margin: 0 auto;
+}
+
+.footerTop {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 0.9fr 0.85fr 0.75fr;
+    column-gap: 35px;
+    min-height: 289px;
+}
+
+.brandColumn {
+    min-width: 0;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo img {
+    width: 64px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+.logo span {
+    color: #bfc4d0;
+}
+
+.description {
+    max-width: 260px;
+    margin: 17px 0 20px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #d0d0d2;
+}
+
+.downloadTitle {
+    color: #829bcf;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 0 13px;
+}
+
+.appBadges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.appBadge {
+    height: 32px;
+    padding: 3px 9px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #303136;
+    border-radius: 7px;
+    color: white;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+.appBadge span:last-child {
+    display: flex;
+    flex-direction: column;
+}
+
+.appBadge small {
+    font-size: 7px;
+    line-height: 1.2;
+}
+
+.appBadge strong {
+    font-size: 12px;
+    line-height: 1.2;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.appleIcon {
+    font-size: 20px;
+    color: white;
+}
+
+.googleIcon {
+    font-size: 19px;
+    color: #39c98a;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+}
+
+.column h3 {
+    color: #829bcf;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 2px 0 17px;
+    white-space: nowrap;
+}
+
+.column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.column li,
+.column > a {
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.column li a,
+.column > a {
+    color: #d0d0d2;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.column li a:hover,
+.column > a:hover {
+    color: #829bcf;
+}
+
+.column > a {
+    margin-bottom: 15px;
+    white-space: nowrap;
+}
+
+.socials {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 1px;
+}
+
+.socials a {
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    background: #303136;
+    color: #e5e5e5;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.footerBottom {
+    min-height: 40px;
+    border-top: 1px solid #55565a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footerBottom > p {
+    margin: 0;
+    color: #c3c3c5;
+    font-size: 10px;
+}
+
+.payments {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+
+
+.payments span {
+    min-width: 27px;
+    height: 18px;
+    padding: 0 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e9e9ed;
+    color: #263b70;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: bold;
+    box-sizing: border-box;
+}
+
+.payments .visa {
+    font-style: italic;
+    font-size: 11px;
+}
+
+.payments .mastercard {
+    color: #e33a36;
+    letter-spacing: -5px;
+    padding-right: 7px;
+}
+
+.payments .stripe {
+    color: #635bff;
+    font-size: 9px;
+}
+
+.payments .googlePay {
+    color: #4285f4;
+}
+
+.payments .applePay {
+    color: #111;
+}
+
+@media (max-width: 900px) {
+    .container {
+        width: calc(100% - 48px);
+    }
+
+    .footerTop {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 35px 25px;
+        padding-bottom: 35px;
+    }
+
+    .brandColumn {
+        grid-column: span 2;
+    }
+
+    .footerBottom {
+        padding: 15px 0;
+    }
+
+    .payments {
+        gap: 8px;
+    }
+}
+
+.appBadges img {
+    height: 32px;
+    width: auto;
+    display: block;
+}
+
+.socials img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+.payments img {
+    display: block;
+    width: auto;
+    height: 18px;
+    max-width: 45px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: calc(100% - 36px);
+    }
+
+    .footerTop {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px 18px;
+        padding-bottom: 30px;
+    }
+
+    .brandColumn {
+        grid-column: span 2;
+    }
+
+    .description {
+        max-width: 300px;
+    }
+
+    .column h3 {
+        white-space: normal;
+    }
+
+    .column > a {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .footerBottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        padding: 18px 0;
+    }
+
+    .payments {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 360px) {
+    .footerTop {
+        grid-template-columns: 1fr;
+    }
+
+    .brandColumn {
+        grid-column: span 1;
+    }
+}
