@@ -1,0 +1,22 @@
+.showcase {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 720px), 1fr));
+  align-items: start;
+  gap: var(--space-32);
+}
+
+/* 4 колонки = 4 розміри, рядки = стани */
+.table {
+  overflow-x: auto; /* на вузькому екрані — прокрутка всередині рамки, а не вилазить за неї */
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  align-items: center;
+  justify-items: center;
+  gap: var(--space-16);
+}
