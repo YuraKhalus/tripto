@@ -1,0 +1,145 @@
+.footer {
+  background: var(--color-neutral-900);
+  color: var(--color-neutral-50);
+}
+
+/* Вміст — по ширині контейнера сайту, з відступом --gutter на вузьких екранах */
+.container {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+
+.footerTop {
+  display: grid;
+  grid-template-columns: 2fr repeat(4, 1fr);
+  gap: var(--space-32);
+  padding-block: var(--space-40) var(--space-64);
+}
+
+.brandColumn {
+  min-width: 0;
+}
+
+.logo {
+  display: inline-flex;
+}
+
+.logo img {
+  height: 28px;
+}
+
+.description {
+  max-width: 300px;
+  margin: var(--space-16) 0 var(--space-24);
+  font-size: var(--fs-14);
+  line-height: var(--lh-body);
+}
+
+/* Заголовки колонок і «Download Our App» — однаковий стиль */
+.downloadTitle,
+.column h3 {
+  margin: 0 0 var(--space-16);
+  color: var(--color-primary-300);
+  font-size: var(--fs-16);
+  font-weight: var(--fw-semibold);
+}
+
+.appBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.appBadges img {
+  display: block;
+  height: 40px;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.column h3 {
+  margin: 0;
+}
+
+.column ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.column a {
+  color: inherit;
+  font-size: var(--fs-14);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.column a:hover {
+  color: var(--color-primary-300);
+}
+
+.socials {
+  display: flex;
+  gap: var(--space-16);
+}
+
+.socials img {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.footerBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24);
+  padding-block: var(--space-24);
+  border-top: 1px solid var(--color-neutral-500);
+}
+
+.footerBottom p {
+  margin: 0;
+  font-size: var(--fs-12);
+}
+
+.payments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+}
+
+.payments img {
+  display: block;
+  height: 24px;
+}
+
+@media (max-width: 900px) {
+  .footerTop {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .brandColumn {
+    grid-column: 1 / -1; /* лого й опис — окремим рядком на всю ширину */
+  }
+}
+
+@media (max-width: 600px) {
+  .footerTop {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footerBottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
