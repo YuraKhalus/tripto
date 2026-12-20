@@ -1,3 +1,10 @@
+import { SpinnerSection } from './sections/SpinnerSection/SpinnerSection.jsx';
+
 export function UiPage() {
-  return <p> Сторінка UI </p>;
+  return (
+    <div>
+      <h1>UI-компоненти</h1>
+      <SpinnerSection />
+    </div>
+  );
 }
