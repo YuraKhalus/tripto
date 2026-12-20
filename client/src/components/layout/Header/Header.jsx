@@ -1,11 +1,11 @@
+import { Link } from 'react-router-dom';
 import Logo from '../../../assets/Logo.svg';
 import AvatarImage from '../../../assets/Avatar.svg';
+import UsFlag from '../../../assets/flags/us.svg';
+import { Button } from '../../ui/Button/Button.jsx';
+import { SupportIcon } from '../../icons/SupportIcon.jsx';
+import { SearchIcon } from '../../icons/SearchIcon.jsx';
 import styles from './Header.module.css';
-import { Link } from 'react-router-dom';
-import { SupportIcon } from '../../icons/SupportIcon';
-import { SearchIcon } from '../../icons/SearchIcon';
-
-const FLAG = 'https://flagcdn.com/w40/us.png';
 
 function Brand() {
   return (
@@ -15,20 +15,11 @@ function Brand() {
   );
 }
 
-function Navigation() {
-    return (
-        <nav className={styles.navigation}>
-            <Link to="/">Home</Link>
-            <Link to="/search">Search</Link>
-        </nav>
-    );
-}
-
 function Actions({ loggedIn }) {
   return (
     <div className={styles.actions}>
       <div className={styles.currency}>
-        <img src={FLAG} alt="USA" />
+        <img src={UsFlag} alt="" />
         <span>USD</span>
       </div>
 
@@ -38,27 +29,26 @@ function Actions({ loggedIn }) {
 
       {loggedIn ? (
         <div className={styles.avatar}>
-          <img src={AvatarImage} alt="User profile" />
+          <img src={AvatarImage} alt="Профіль" />
         </div>
       ) : (
-        <button className={styles.login}>Login</button>
+        <Button size="xs">Login</Button>
       )}
     </div>
   );
 }
 
+// Поки що лише розмітка: справжній пошук (стан, календар, гості) — окремий компонент SearchBar
 function SearchBar() {
   return (
     <div className={styles.searchBar}>
-      <input placeholder="Location" />
+      <input placeholder="Location" aria-label="Location" />
+      <input placeholder="Check In - Check Out" aria-label="Check In - Check Out" />
+      <input placeholder="Add Guest" aria-label="Add Guest" />
 
-      <input placeholder="Check In - Check Out" />
-
-      <input placeholder="Add Guest" />
-
-      <button className={styles.searchButton}>
-        <SearchIcon />
-      </button>
+      <Button size="xs" iconOnly aria-label="Пошук" className={styles.searchButton}>
+        <SearchIcon size={20} />
+      </Button>
     </div>
   );
 }
@@ -67,11 +57,7 @@ export function Header({ search = false, loggedIn = false }) {
   return (
     <header className={styles.header}>
       <Brand />
-
-            <Navigation />
-
       {search && <SearchBar />}
-
       <Actions loggedIn={loggedIn} />
     </header>
   );

@@ -1,0 +1,7 @@
+/* Секції вітрини — з відступом одна від одної */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-64);
+  padding: var(--space-24);
+}
