@@ -7,14 +7,13 @@ export default function RatingStars({value, size = 'sm', starsFiling = 'classic'
     const sizeRating = size === 'md' ? 20 : 18
 
     for (let i = 0; i < 5; i++) {
-        if (starsFiling === 'full') {
-            starsElements.push(<Star key={i} className={styles.active} size={sizeRating}/>)
-            break
-        }
-
         if (i < stars) {
             starsElements.push(<Star key={i} className={styles.active} size={sizeRating}/>)
             continue;
+        }
+
+        if (starsFiling === 'full') {
+            starsElements.push(<Star key={i} size={sizeRating}/>)
         }
     }
 
