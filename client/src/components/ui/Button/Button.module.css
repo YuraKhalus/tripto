@@ -1,0 +1,153 @@
+/* Кольори — через змінні: .blue / .dark лише задають «палітру»,
+   а варіанти (.primary, .secondary, .text) беруть з неї. Так 3 варіанти × 2 кольори = 5 класів, а не 6 копій */
+.blue {
+  --main: var(--color-primary-500);
+  --hover: var(--color-primary-600);
+  --active: var(--color-primary-300);
+  --hover-bg: transparent;
+  --loading-bg: var(--color-primary-100);
+  --loading-border: var(--color-primary-100);
+  --loading-fg: var(--color-primary-700);
+}
+
+.dark {
+  --main: var(--color-neutral-700);
+  --hover: var(--color-neutral-500);
+  --active: var(--color-neutral-900);
+  --hover-bg: var(--color-neutral-50);
+  --loading-bg: var(--color-neutral-200);
+  --loading-border: var(--color-neutral-100);
+  --loading-fg: var(--color-neutral-700);
+}
+
+.button {
+  position: relative; /* для спінера по центру */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-16);
+  border: 1px solid transparent;
+  border-radius: var(--radius-8);
+  font-family: inherit;
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-heading);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.xs {
+  height: 32px;
+  font-size: var(--fs-14);
+}
+.sm {
+  height: 40px;
+  font-size: var(--fs-16);
+}
+.md {
+  height: 48px;
+  font-size: var(--fs-18);
+}
+.lg {
+  height: 56px;
+  font-size: var(--fs-20);
+}
+
+.iconOnly {
+  padding: 0;
+  aspect-ratio: 1;
+  border-radius: var(--radius-full);
+}
+
+/* ---------- Варіанти ---------- */
+.primary {
+  background: var(--main);
+  color: var(--color-bg);
+}
+.primary:hover {
+  background: var(--hover);
+}
+.primary:active {
+  background: var(--active);
+}
+
+.secondary {
+  background: var(--color-bg);
+  border-color: var(--main);
+  color: var(--main);
+}
+.secondary:hover {
+  background: var(--hover-bg);
+  border-color: var(--hover);
+  color: var(--hover);
+}
+.secondary:active {
+  border-color: var(--active);
+  color: var(--active);
+}
+
+.text {
+  background: transparent;
+  color: var(--main);
+}
+.text:hover {
+  background: var(--hover-bg);
+  color: var(--hover);
+}
+.text:active {
+  color: var(--active);
+}
+
+/* ---------- Стани ---------- */
+.button:focus-visible {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 2px;
+}
+
+/* :disabled іде після варіантів — інакше :hover варіанта перефарбує вимкнену кнопку */
+.button:disabled {
+  color: var(--color-neutral-200);
+  cursor: not-allowed;
+}
+.primary:disabled {
+  background: var(--color-bg-disabled);
+}
+.secondary:disabled {
+  background: var(--color-bg);
+  border-color: var(--color-neutral-100);
+}
+.text:disabled {
+  background: transparent;
+}
+
+.loading:disabled {
+  cursor: progress;
+  color: var(--loading-fg);
+}
+.primary.loading {
+  background: var(--loading-bg);
+}
+.secondary.loading {
+  border-color: var(--loading-border);
+}
+
+.loading .content {
+  visibility: hidden;
+}
+
+.spinner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
