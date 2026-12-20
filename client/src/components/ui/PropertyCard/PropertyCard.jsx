@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import FavoriteButton from '../FavoriteButton/FavoriteButton'
 import RatingScore from '../RatingScore/RatingScore'
 import RatingStars from '../RatingStars/RatingStars'
@@ -5,33 +6,50 @@ import RatingStars from '../RatingStars/RatingStars'
 import styles from './PropertyCard.module.css'
 import {Link} from 'react-router-dom'
 
-export default function PropertyCard({listing, layout = 'horizontal', badge, isFavorite, starType = 'full', imgType = 'default'}) {
+import ImageNotFaund from '../../../assets/image-not-found.png'
+
+export default function PropertyCard({listing, layout = 'horizontal', badge, isFavorite = false, starType = 'full', imgType = 'default'}) {
+    const [activeButton, setActiveButton] = useState(isFavorite)
+
+    if (!listing) return null;
 
     const {id, name, pictureUrl, neighbourhood, roomType, accommodates, price, rating, reviewsCount} = listing
 
     if (layout === 'vertical') {
         return (
-            <Link className={`${styles.card} ${styles.cardVertical}`} to={`/listings/${id}`}>
+            <Link className={`${styles.card} ${styles.cardVertical}`} to={`/listing/${id}`}>
                 <div className={`${styles.cardImg} ${styles.verticalImg} ${imgType === 'miniImg' ? styles.miniImg : ''}`}>
-                    <img src={pictureUrl} alt="Image rooms" />
-                    <FavoriteButton active={isFavorite}/>
+                    {pictureUrl ? <img src={pictureUrl} alt="Image rooms" /> : <img src={ImageNotFaund} alt='Image not faund'/>}
+                    <FavoriteButton 
+                        active={activeButton}
+                        onToggle={() => {
+                            setActiveButton(activeButton => !activeButton)
+                        }}
+                    />
                 </div>
                 <div className={styles.cardDetails}>
                     <div>
                         <div className={`${styles.title} ${styles.titleVertical} ${starType === 'full' ? styles.mdText : styles.smText}`}>
                             <h2>{name}</h2>
-                            {starType === 'full' ? <RatingStars value={rating} size='md'/> : <div className='rate'>{Math.round(+rating)}<RatingStars value={1}/></div>}
+                            {starType === 'full' ? <RatingStars value={rating} size='md'/> : <div className={styles.rate}>{Math.round(+rating)}<RatingStars value={1}/></div>}
                         </div>
 
-                        <RatingScore score={rating} reviewsCount={reviewsCount} layout='inline' revert='reverse' ratingSize='sm'/>
+                        <RatingScore 
+                            score={rating} 
+                            reviewsCount={reviewsCount} 
+                            layout='inline' 
+                            revert='reverse' 
+                            ratingSize='sm' 
+                            ratingClassName={styles.ratingOnCardHover}
+                        />
                         <div className={`${styles.propertyInfo}`}>
-                            <span className={`${styles.property}`}>{neighbourhood}</span>
+                            <span className={`${styles.property}`}>{neighbourhood ? neighbourhood : 'district not specified'}</span>
                             <span className={`${styles.property}`}>{roomType}</span>
                             <span className={`${styles.property}`}>accom: {accommodates}</span>
                         </div>
 
                         <div className="">
-                            <p className={styles.price}>{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(price)}</p>
+                            <p className={styles.price}>{price ? new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(price) : 'price not specified'}</p>
                             {/* <p className={styles.lengthOfStayNumberOfGuests}>5 nights, 2 adults</p> */}
                         </div>
 
@@ -42,10 +60,15 @@ export default function PropertyCard({listing, layout = 'horizontal', badge, isF
     }
 
     return (
-        <Link className={styles.card} to={`/listings/${id}`}>
+        <Link className={styles.card} to={`/listing/${id}`}>
             <div className={`${styles.cardImg} ${styles.horizontalImg}`}>
-                <img src={pictureUrl} alt="Image rooms" />
-                <FavoriteButton active={isFavorite}/>
+                {pictureUrl ? <img src={pictureUrl} alt="Image rooms" /> : <img src={ImageNotFaund} alt='Image not faund' />}
+                <FavoriteButton 
+                    active={activeButton}
+                    onToggle={() => {
+                        setActiveButton(activeButton => !activeButton)
+                    }}
+                />
             </div>
             <div className={styles.cardDetails}>
                 <div className={styles.hotelTitleRating}>
@@ -63,14 +86,14 @@ export default function PropertyCard({listing, layout = 'horizontal', badge, isF
                         </div>
                     </div>
 
-                    <RatingScore score={rating} reviewsCount={reviewsCount}/>
+                    <RatingScore score={rating} reviewsCount={reviewsCount} ratingClassName={styles.ratingOnCardHover} />
                 </div>
 
                 <div className={styles.hotelDetails}>
 
                     <div className={styles.hotelDescription}>
-                            <div className={`${styles.propertyInfo}`}>
-                            <span className={`${styles.property}`}>{neighbourhood}</span>
+                        <div className={`${styles.propertyInfo}`}>
+                            <span className={`${styles.property}`}>{neighbourhood ? neighbourhood : 'district not specified'}</span>
                             <span className={`${styles.property}`}>{roomType}</span>
                             <span className={`${styles.property}`}>accom: {accommodates}</span>
                         </div>
@@ -82,7 +105,7 @@ export default function PropertyCard({listing, layout = 'horizontal', badge, isF
                     </div>
 
                     <div>
-                        <p className={styles.price}>{new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(price)}</p>
+                        <p className={styles.price}>{price ? new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(price) : 'price not specified'}</p>
                         {/* <p className={styles.lengthOfStayNumberOfGuests}>5 nights, 2 adults</p> */}
                     </div>
 
@@ -91,5 +114,13 @@ export default function PropertyCard({listing, layout = 'horizontal', badge, isF
                    
             </div>
         </Link>
+    )
+}
+
+function NotFoundImage() {
+    return (
+        <div className={styles.notFoundImage}>
+            <p>Not Found Image</p>
+        </div>
     )
 }

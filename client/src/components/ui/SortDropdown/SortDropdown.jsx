@@ -4,13 +4,12 @@ import styles from './SortDropdown.module.css'
 
 import ChevronDownSmall from '../../icons/ChevronDownSmall'
 
-export default function SortDropdown({options}) {
+export default function SortDropdown({options = [], value, onChange}) {
     const [disable, setDisable] = useState(false)
-    const [selected, setSelected] = useState(options[0])
     const menuRef = useRef(null)
 
     const selectSort = (e) => {
-        setSelected({value: e.target.dataset.value, label: e.target.textContent})
+        onChange({value: e.target.dataset.value, label: e.target.textContent})
         setDisable(false)
     }
 
@@ -18,7 +17,7 @@ export default function SortDropdown({options}) {
        return (
             <li 
                 key={i}
-                className={`${styles['dropdownItem']} ${selected.label === list.label ? styles['activeSelect'] : ''}`} 
+                className={`${styles['dropdownItem']} ${value.value === list.value ? styles['activeSelect'] : ''}`} 
                 onClick={selectSort}
                 data-value={list.value}
             >
@@ -60,13 +59,12 @@ export default function SortDropdown({options}) {
     }, [disable])
 
     return (
-        <div className={styles['dropdown']}>
-            <button className={`${styles['dropdownButton']} ${disable ? styles['activeButton'] : ''}`} onClick={() => setDisable(disable => !disable)}>Sort by: {selected.label} <ChevronDownSmall/></button>
+        <div className={styles['dropdown']} ref={menuRef}>
+            <button className={`${styles['dropdownButton']} ${disable ? styles['activeButton'] : ''}`} onClick={() => setDisable(disable => !disable)}>Sort by: {value.label} <ChevronDownSmall/></button>
 
-            <ul className={`${styles['dropdownMenu']} ${disable ? styles.disable : ''}`}  ref={menuRef}>
+            <ul className={`${styles['dropdownMenu']} ${disable ? styles.disable : ''}`}>
                {lists}
             </ul>
         </div>
     )
 }
-// style={{display: disable ? '' : 'none'}}

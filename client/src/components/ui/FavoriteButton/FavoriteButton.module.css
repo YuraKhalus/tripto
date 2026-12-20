@@ -14,7 +14,7 @@
 }
 
 .button:hover path{
-    stroke: #FF3B3B;
+    stroke: var(--color-error-500);
 }
 
 .active path{
