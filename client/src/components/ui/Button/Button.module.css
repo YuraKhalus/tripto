@@ -1,80 +1,153 @@
+/* Кольори — через змінні: .blue / .dark лише задають «палітру»,
+   а варіанти (.primary, .secondary, .text) беруть з неї. Так 3 варіанти × 2 кольори = 5 класів, а не 6 копій */
+.blue {
+  --main: var(--color-primary-500);
+  --hover: var(--color-primary-600);
+  --active: var(--color-primary-300);
+  --hover-bg: transparent;
+  --loading-bg: var(--color-primary-100);
+  --loading-border: var(--color-primary-100);
+  --loading-fg: var(--color-primary-700);
+}
+
+.dark {
+  --main: var(--color-neutral-700);
+  --hover: var(--color-neutral-500);
+  --active: var(--color-neutral-900);
+  --hover-bg: var(--color-neutral-50);
+  --loading-bg: var(--color-neutral-200);
+  --loading-border: var(--color-neutral-100);
+  --loading-fg: var(--color-neutral-700);
+}
+
 .button {
-    display: inline-flex; align-items: center;
-    justify-content: center; gap: 6px;
-    border: 1px solid transparent;
-    border-radius: var(--radius-md);
-    font-weight: 500; line-height: 1;
-    white-space: nowrap; cursor: pointer;
-    transition: background-color .15s, color .15s;
-   }
-   .blue {
-    --c: var(--color-primary);
-    --c-hover: var(--color-primary-hover);
-    --c-active: var(--color-primary-light);
-    --c-soft: var(--color-primary-soft);
-   }
-   .dark {
-    --c: var(--color-dark);
-    --c-hover: var(--color-dark-hover);
-    --c-active: var(--color-dark-active);
-    --c-soft: var(--color-disabled-bg);
-   }
-   .primary 
-   { background: var(--c); 
-    color: #fff; 
+  position: relative; /* для спінера по центру */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--space-16);
+  border: 1px solid transparent;
+  border-radius: var(--radius-8);
+  font-family: inherit;
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-heading);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.xs {
+  height: 32px;
+  font-size: var(--fs-14);
+}
+.sm {
+  height: 40px;
+  font-size: var(--fs-16);
+}
+.md {
+  height: 48px;
+  font-size: var(--fs-18);
+}
+.lg {
+  height: 56px;
+  font-size: var(--fs-20);
+}
+
+.iconOnly {
+  padding: 0;
+  aspect-ratio: 1;
+  border-radius: var(--radius-full);
+}
+
+/* ---------- Варіанти ---------- */
+.primary {
+  background: var(--main);
+  color: var(--color-bg);
 }
 .primary:hover {
-     background: var(--c-hover); 
-    }
-.primary:active { 
-    background: var(--c-active); 
+  background: var(--hover);
 }
-.secondary { 
-    background: var(--color-bg);
-    border-color: var(--c);
-     color: var(--c); 
-    }
-.secondary:hover { 
-    background: var(--c-soft); 
+.primary:active {
+  background: var(--active);
 }
-.text { 
-    background: transparent; 
-    color: var(--c); 
-}
-.text:hover { 
-    background: var(--c-soft); 
-}
-.xs { height: 24px; 
-    padding: 0 8px; 
-    font-size: 10px; 
-}
-.sm { height: 28px; 
-    padding: 0 12px; 
-    font-size: 12px; 
-}
-.md { height: 32px; 
-    padding: 0 16px; 
-    font-size: 14px; 
-}
-.lg { height: 40px; 
-    padding: 0 20px; 
-    font-size: 16px; 
-}
-.iconOnly { padding: 0; 
-    aspect-ratio: 1;
-    border-radius: var(--radius-full); 
-}
-.button:focus-visible { 
-    outline: 2px solid var(--color-primary);
-        outline-offset: 2px; }
 
-.button:disabled { 
-    background: var(--color-disabled-bg);
-    border-color: transparent; 
-    color: var(--color-disabled);
-    cursor: not-allowed; }
+.secondary {
+  background: var(--color-bg);
+  border-color: var(--main);
+  color: var(--main);
+}
+.secondary:hover {
+  background: var(--hover-bg);
+  border-color: var(--hover);
+  color: var(--hover);
+}
+.secondary:active {
+  border-color: var(--active);
+  color: var(--active);
+}
 
-.loading:disabled { 
-    background: var(--c-soft); 
-    color: var(--c);
-    cursor: progress; }
+.text {
+  background: transparent;
+  color: var(--main);
+}
+.text:hover {
+  background: var(--hover-bg);
+  color: var(--hover);
+}
+.text:active {
+  color: var(--active);
+}
+
+/* ---------- Стани ---------- */
+.button:focus-visible {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 2px;
+}
+
+/* :disabled іде після варіантів — інакше :hover варіанта перефарбує вимкнену кнопку */
+.button:disabled {
+  color: var(--color-neutral-200);
+  cursor: not-allowed;
+}
+.primary:disabled {
+  background: var(--color-bg-disabled);
+}
+.secondary:disabled {
+  background: var(--color-bg);
+  border-color: var(--color-neutral-100);
+}
+.text:disabled {
+  background: transparent;
+}
+
+.loading:disabled {
+  cursor: progress;
+  color: var(--loading-fg);
+}
+.primary.loading {
+  background: var(--loading-bg);
+}
+.secondary.loading {
+  border-color: var(--loading-border);
+}
+
+.loading .content {
+  visibility: hidden;
+}
+
+.spinner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
