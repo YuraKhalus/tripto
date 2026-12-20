@@ -87,9 +87,12 @@ export function PropertyCardSection() {
             <div className={styles.cardBox}>
                 <PropertyCard listing={dataForPropertyCard[0]} layout='horizontal' isFavorite={false} starType = 'full' imgType = 'default'/>
                 <PropertyCard listing={dataForPropertyCard[1]} layout='horizontal' isFavorite={false} starType = 'full' imgType = 'default'/>
-                <PropertyCard listing={dataForPropertyCard[2]} layout='vertical' isFavorite={true} starType = 'full' imgType = 'default'/>
-                <PropertyCard listing={dataForPropertyCard[3]} layout='vertical' isFavorite={true} starType = 'abbreviated' imgType = 'default'/>
-                <PropertyCard listing={dataForPropertyCard[4]} layout='vertical' isFavorite={false} starType = 'full' imgType = 'miniImg'/>
+                <div className={styles.cardBox2}>
+                  <PropertyCard listing={dataForPropertyCard[2]} layout='vertical' isFavorite={true} starType = 'full' imgType = 'default'/>
+                  <PropertyCard listing={dataForPropertyCard[3]} layout='vertical' isFavorite={true} starType = 'abbreviated' imgType = 'default'/>
+                  <PropertyCard listing={dataForPropertyCard[4]} layout='vertical' isFavorite={false} starType = 'full' imgType = 'miniImg'/>
+                </div>
+                
                 
             </div>
         </Frame>
