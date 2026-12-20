@@ -7,7 +7,3 @@
   padding: 20px;
   gap: 10px;
 }
-
-.marginBox {
-  margin: var(--space-32) 0;
-}

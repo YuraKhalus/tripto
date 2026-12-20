@@ -4,7 +4,7 @@ import styles from './CalendarSection.module.css';
 
 export default function CalendarSection() {
   return (
-    <div className={styles.marginBox}>
+    <div>
       <Frame title="Monthly View">
         <div className={styles.showcase}>
           <CalendarMonth />
