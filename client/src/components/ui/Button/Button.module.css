@@ -68,6 +68,20 @@
   border-radius: var(--radius-full);
 }
 
+/* Малі розміри — лише для кнопок-іконок (хрестик закриття: 20 і 24).
+   Текстова кнопка такої висоти нечитабельна, тому без .iconOnly ці класи не діють */
+.iconOnly.xxs {
+  height: 24px;
+}
+.iconOnly.xxxs {
+  height: 20px;
+}
+
+/* Чип = кнопка-пігулка. Вибраний/ні — через color і aria-pressed, окремого компонента не треба */
+.pill {
+  border-radius: var(--radius-full);
+}
+
 /* ---------- Варіанти ---------- */
 .primary {
   background: var(--main);
