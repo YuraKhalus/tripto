@@ -1,14 +1,14 @@
-import { Header } from '../../components/layout/Header/Header';
+import { ButtonSection } from './sections/ButtonSection/ButtonSection.jsx';
+import { HeaderSection } from './sections/HeaderSection/HeaderSection.jsx';
+import { SpinnerSection } from './sections/SpinnerSection/SpinnerSection.jsx';
+
 export function UiPage() {
   return (
     <div>
-      <p> Сторінка UI </p>
-      <div>
-        <Header />
-        <Header loggedIn />
-        <Header search />
-        <Header search loggedIn />
-      </div>
+      <h1>UI-компоненти</h1>
+      <ButtonSection />
+      <SpinnerSection />
+      <HeaderSection />
     </div>
   );
 }
