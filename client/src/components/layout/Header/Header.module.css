@@ -1,0 +1,107 @@
+.header {
+  height: 72px;
+  /* Вміст — по ширині контейнера сайту (1232px), фон і тінь — на весь екран */
+  padding-inline: max(var(--gutter), (100% - var(--container)) / 2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-24);
+  background: var(--color-bg);
+  box-shadow: var(--shadow-sm);
+}
+
+.brand {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.brand img {
+  height: 34px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+.currency {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--color-primary-500);
+  font-size: var(--fs-14);
+  font-weight: var(--fw-medium);
+}
+
+.currency img {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+}
+
+.support {
+  display: flex;
+  color: var(--color-primary-500); /* SupportIcon малює currentColor */
+}
+
+.avatar img {
+  display: block;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+}
+
+.searchBar {
+  flex: 0 1 416px; /* до 416px, на вузькому екрані стискається */
+  height: 44px;
+  padding-right: 4px;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--color-neutral-200);
+  border-radius: var(--radius-8);
+}
+
+.searchBar input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 var(--space-8);
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: var(--fs-14);
+  color: var(--color-text);
+  text-align: center;
+}
+
+.searchBar input::placeholder {
+  color: var(--color-text); /* у макеті підказки темні, як звичайний текст */
+}
+
+.searchBar input + input {
+  border-left: 1px solid var(--color-border);
+}
+
+.searchBar input:nth-child(2) {
+  flex: 1.6; /* дати — найдовший текст */
+}
+
+.searchButton {
+  flex-shrink: 0;
+  border-radius: var(--radius-8); /* у макеті — квадрат із заокругленням, не коло */
+}
+
+@media (max-width: 680px) {
+  .header {
+    height: auto;
+    padding-block: var(--space-16);
+    flex-wrap: wrap;
+  }
+
+  .searchBar {
+    order: 3; /* пошук — окремим рядком під лого й кнопками */
+    flex-basis: 100%;
+  }
+}
