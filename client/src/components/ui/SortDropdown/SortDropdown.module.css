@@ -1,0 +1,77 @@
+.dropdown{
+    position: relative;
+}
+.dropdownButton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-8);
+    cursor: pointer;
+    border-radius: var(--radius-12);
+    border: 1px solid var(--color-neutral-200);
+    background-color: var(--color-clear);
+    padding: var(--space-8) var(--space-16);
+    color: var(--color-neutral-600);
+    font-family: var(--font);
+    font-weight: var(--fw-medium);
+    z-index: 10;
+    transition: all 0.5s;
+}
+
+.dropdownMenu{
+    position: absolute;
+    top: 0;
+    opacity: 0;
+    z-index: 1;
+    border-radius: var(--radius-12);
+    background-color: var(--color-bg);
+    padding-right: var(--space-30);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08), 
+                0 2px 6px rgba(0, 0, 0, 0.04);
+    transition: all 0.8s;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.dropdownItem {
+    padding: var(--space-14) var(--space-20);
+    color: var(--color-neutral-800);
+    cursor: pointer;
+    position: relative;
+    transition: all 0.5s;
+}
+
+.dropdownItem:hover{
+    color: var(--color-primary-500);
+}
+
+.disable {
+    top: 50px;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: all;
+}
+
+.activeButton{
+    border: 1px solid var(--color-neutral-900);
+    color: var(--color-neutral-900);
+}
+
+.activeButton svg{
+    transform: rotate(180deg);
+}
+
+.activeSelect{
+    color: var(--color-primary-500);
+}
+
+.activeSelect::after{
+    content: '';
+    background: url(../../../assets/check.svg);
+    width: 24px;
+    height: 24px;
+    position: absolute;
+    top: 50%;
+    right: -15px;
+    transform: translateY(-50%);
+}

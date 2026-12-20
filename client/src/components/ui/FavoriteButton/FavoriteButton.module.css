@@ -1,0 +1,23 @@
+.button {
+    border-radius: var(--radius-full);
+    background-color: var(--color-bg);
+    width: 32px;
+    height: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.button path{
+    transition: all 1s;
+}
+
+.button:hover path{
+    stroke: var(--color-error-500);
+}
+
+.active path{
+    fill: var(--color-error-500);
+    stroke: var(--color-clear);
+}

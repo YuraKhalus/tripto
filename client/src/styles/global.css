@@ -38,3 +38,10 @@ select {
   font: inherit;
   color: inherit;
 }
+button, input, select {
+    font: inherit;
+    color: inherit;
+}
+button{
+    border: none;
+}

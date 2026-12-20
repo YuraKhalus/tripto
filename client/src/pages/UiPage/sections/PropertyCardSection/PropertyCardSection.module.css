@@ -1,0 +1,12 @@
+.cardBox {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cardBox2 {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: start;
+}
