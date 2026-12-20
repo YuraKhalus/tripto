@@ -1,6 +1,7 @@
 import { useState } from "react"
 
-import SortDropdown from "../../../components/ui/SortDropdown/SortDropdown"
+import { Frame } from "../../Frame/Frame"
+import SortDropdown from "../../../../components/ui/SortDropdown/SortDropdown"
 
 const dataForSortDropdown = [
     {value: 'Recommended', label: 'Recommended'},
@@ -11,16 +12,18 @@ const dataForSortDropdown = [
     {value: 'Star Rating (high to Low)', label: 'Star Rating (high to Low)'},
 ]
 
-export default function SortDropdownSection() {
+export function SortDropdownSection() {
     const [selected, setSelected] = useState(dataForSortDropdown[0])
 
     return (
-        <SortDropdown 
-            options={dataForSortDropdown} 
-            value={selected} 
-            onChange={(value) => {
-                setSelected(value)
-            }} 
-        />
+        <Frame>
+            <SortDropdown 
+                options={dataForSortDropdown} 
+                value={selected} 
+                onChange={(value) => {
+                    setSelected(value)
+                }} 
+            />
+        </Frame>
     )
 }

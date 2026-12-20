@@ -1,11 +1,12 @@
 import { useState } from "react"
 
-import FavoriteButton from "../../../components/ui/FavoriteButton/FavoriteButton"
-export default function FavoriteButtonSections() {
+import {Frame} from '../../Frame/Frame'
+import FavoriteButton from "../../../../components/ui/FavoriteButton/FavoriteButton"
+export function FavoriteButtonSections() {
     const [activeButton, setActiveButton] = useState(false)
     const [activeButton2, setActiveButton2] = useState(true)
     return (
-        <>
+        <Frame title='Favorite button'>
             <FavoriteButton 
                 active={activeButton}
                 onToggle={() => {
@@ -18,6 +19,6 @@ export default function FavoriteButtonSections() {
                     setActiveButton2(activeButton2 => !activeButton2)
                 }}
             />
-        </>
+        </Frame>
     )   
 }
