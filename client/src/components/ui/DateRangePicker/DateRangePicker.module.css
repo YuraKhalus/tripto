@@ -1,93 +1,92 @@
 .modal_window_dataRange_wrapper {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: calc(100% - 32px);
-    max-width: 884px;
-    z-index: 2;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(100% - 32px);
+  max-width: 884px;
+  z-index: 2;
 }
 
 .modal_window_dataRange_closed {
-    display: none;
+  display: none;
 }
 
 .modal_window_dataRange {
-    background-color: white;
-    position: relative;
-    max-width: 884px;
-    box-shadow: 0px 2px 20px 0px #0000001F;
-    border-radius: var(--radius-24);
-    padding: var(--space-16) var(--space-24) 54px var(--space-24);
+  background-color: white;
+  position: relative;
+  max-width: 884px;
+  box-shadow: 0px 2px 20px 0px #0000001f;
+  border-radius: var(--radius-24);
+  padding: var(--space-16) var(--space-24) 54px var(--space-24);
 }
-.dataRange_calendars_container{
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 72px;
+.dataRange_calendars_container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 72px;
 }
-.dataRange_title{
-    justify-content: center;
-    display: flex;
-    justify-content: center;
-
+.dataRange_title {
+  justify-content: center;
+  display: flex;
+  justify-content: center;
 }
 .dataRange_title_container {
-    display: block;
-    margin: auto;
+  display: block;
+  margin: auto;
 
-        border: solid var(--color-neutral-100) 1px;
-    border-radius: var(--radius-24);
+  border: solid var(--color-neutral-100) 1px;
+  border-radius: var(--radius-24);
 }
-.dataRange_title_button_date{
-    margin: 4px;
-    border-radius: var(--radius-24);
-    background-color: rgb(255, 255, 255);
-    padding: var(--space-8) var(--space-16)  var(--space-8) var(--space-16);
-    border: none;
-    cursor: pointer;
-    font-size: var(--fs-16);
-    line-height: var(--fs-24);
-    font-weight: var(--fw-medium);
-    font-family: var(--font);
+.dataRange_title_button_date {
+  margin: 4px;
+  border-radius: var(--radius-24);
+  background-color: rgb(255, 255, 255);
+  padding: var(--space-8) var(--space-16) var(--space-8) var(--space-16);
+  border: none;
+  cursor: pointer;
+  font-size: var(--fs-16);
+  line-height: var(--fs-24);
+  font-weight: var(--fw-medium);
+  font-family: var(--font);
 }
 
-.active{
-    background-color: var(--color-primary-500);
-    color: white;
+.active {
+  background-color: var(--color-primary-500);
+  color: white;
 }
 
 .dataRange_changeButtons_container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .dataRange_changeButton {
-    height: 32px;
-    display: flex;
-    align-items: center;
-    color: var(--color-neutral-300);
-    font-weight: var(--fw-regular);
-    padding: 5px var(--fs-16);
-    border: var(--color-neutral-200) 1px solid;
-    font-size: var(--fs-14);
-    line-height: 22px;
-    border-radius: var(--radius-24);
-    background-color: #ffffff;
-    cursor: pointer;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  color: var(--color-neutral-300);
+  font-weight: var(--fw-regular);
+  padding: 5px var(--fs-16);
+  border: var(--color-neutral-200) 1px solid;
+  font-size: var(--fs-14);
+  line-height: 22px;
+  border-radius: var(--radius-24);
+  background-color: #ffffff;
+  cursor: pointer;
 }
 
 .active_changeButton {
-    border-color: var(--color-primary-500);
-    color: var(--color-primary-500);
+  border-color: var(--color-primary-500);
+  color: var(--color-primary-500);
 }
 
 .cross {
-    cursor: pointer;
-    width: 32px;
-    height: 32px;
-    position: absolute;
-    right: var(--space-24);
-    top: var(--space-24);
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  position: absolute;
+  right: var(--space-24);
+  top: var(--space-24);
 }

@@ -1,8 +1,8 @@
 import { ButtonSection } from './sections/ButtonSection/ButtonSection.jsx';
 import { SpinnerSection } from './sections/SpinnerSection/SpinnerSection.jsx';
-import CalendarSection from './sections/CalendarSection';
-import DateRangePickerSection from './sections/DateRangePickerSection';
-import GuestsCounterSection from './sections/GuestsCounterSection';
+import CalendarSection from './sections/CalenarSection/CalendarSection.jsx';
+import DateRangePickerSection from './sections/DateRangePickerSection/DateRangePickerSection.jsx';
+import GuestsCounterSection from './sections/GuestCounterSection/GuestsCounterSection.jsx';
 
 export function UiPage() {
   return (
