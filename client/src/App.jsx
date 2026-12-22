@@ -13,7 +13,7 @@ function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="/search" element={<SearchPage />} />
-          <Route path="listing/:id" element={<ListingPage />} />
+          <Route path="/listings/:id" element={<ListingPage />} />
           <Route path="/ui" element={<UiPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
