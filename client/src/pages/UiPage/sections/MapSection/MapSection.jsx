@@ -54,11 +54,17 @@ const SAMPLE_LISTINGS = [
 export default function MapSection() {
   const [isClosed, setIsClosed] = useState(true);
   return (
-    <div>
-      <Button className={styles.openMapButton} size="sm" onClick={() => setIsClosed(!isClosed)}>
-        Open a map
-      </Button>
-      <Map chosedHotel={SAMPLE_LISTINGS[0]} isClosed={isClosed} onClick={setIsClosed} />
+    <div className={styles.mapsBlock}>
+      <div>
+        <Button className={styles.openMapButton} size="sm" onClick={() => setIsClosed(!isClosed)}>
+          Open a map
+        </Button>
+        <Map chosedHotel={SAMPLE_LISTINGS[0]} isClosed={isClosed} onClick={setIsClosed} />
+      </div>
+
+      <Map chosedHotel={SAMPLE_LISTINGS[0]} />
+      <Map chosedHotel={SAMPLE_LISTINGS[0]} isSmall={true} />
+      <Map hotelsList={SAMPLE_LISTINGS} isSmall={true} />
     </div>
   );
 }
