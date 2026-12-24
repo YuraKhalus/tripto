@@ -1,0 +1,29 @@
+.popupContentBlockWrapper :global(.leaflet-popup-content-wrapper) {
+  background-color: var(--color-primary-500);
+  color: var(--color-bg);
+  border-radius: var(--radius-full);
+  padding: 0;
+}
+
+.popupContentBlock :global(.leaflet-popup-content) {
+  margin: calc(var(--space-8) - 7px) var(--space-8);
+}
+
+.popupContent {
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-14);
+  line-height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.tip :global(.leaflet-popup-tip) {
+  clip-path: polygon(50% 100%, 0 0, 100% 0);
+  background-color: var(--color-primary-500);
+  transform: rotate(360deg);
+  width: 10.84px;
+  height: 10px;
+  margin-top: -1px;
+}

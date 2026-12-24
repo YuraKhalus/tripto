@@ -3,19 +3,23 @@ import 'leaflet/styles.css';
 import { useEffect, useRef } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import Heart from '../../icons/Heart';
+import styles from './Map.module.css';
+import Dolar from '../../icons/Dolar';
 
 export default function Map({ viewX = 41.3874, viewY = 2.168, hotelsList }) {
   const currnetMap = useRef(null);
 
   const popupContent = (hotel) =>
     renderToStaticMarkup(
-      <span>
-        ${hotel.price} {hotel.rating >= 4 && <Heart />}
-      </span>,
+      <div className={styles.popupContent}>
+        <Dolar />
+        <span>{hotel.price}</span>
+        {hotel.rating >= 4 && <Heart color="white" />}
+      </div>,
     );
 
   useEffect(() => {
-    const map = new LeafletMap(currnetMap.current).setView([viewX, viewY], 12);
+    const map = new LeafletMap(currnetMap.current).setView([viewX, viewY], 13);
 
     new TileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
@@ -24,6 +28,7 @@ export default function Map({ viewX = 41.3874, viewY = 2.168, hotelsList }) {
 
     hotelsList.forEach((hotel) => {
       const popup = new Popup({
+        className: `${styles.popupContentBlock} ${styles.popupContentBlockWrapper} ${styles.tip}`,
         closeButton: false,
         closeOnClick: false,
         closeOnEscapeKey: false,
@@ -39,5 +44,5 @@ export default function Map({ viewX = 41.3874, viewY = 2.168, hotelsList }) {
     };
   }, []);
 
-  return <div ref={currnetMap} style={{ height: '400px' }} />;
+  return <div className="" ref={currnetMap} style={{ height: '400px' }} />;
 }
