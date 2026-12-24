@@ -49,5 +49,5 @@ const SAMPLE_LISTINGS = [
 ];
 
 export default function MapSection() {
-  return <Map hotelsList={SAMPLE_LISTINGS} />;
+  return <Map chosedHotel={SAMPLE_LISTINGS[0]} />;
 }

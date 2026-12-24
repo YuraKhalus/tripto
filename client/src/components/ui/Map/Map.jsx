@@ -1,12 +1,13 @@
-import { LeafletMap, TileLayer, Marker, Circle, Polygon, Popup } from 'leaflet';
+import { LeafletMap, TileLayer, Marker, Popup, DivIcon } from 'leaflet';
 import 'leaflet/styles.css';
 import { useEffect, useRef } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import Heart from '../../icons/Heart';
 import styles from './Map.module.css';
 import Dolar from '../../icons/Dolar';
+import MapPin from '../../icons/MapPin';
 
-export default function Map({ viewX = 41.3874, viewY = 2.168, hotelsList }) {
+export default function Map({ viewX = 41.3874, viewY = 2.168, hotelsList = null, chosedHotel = null }) {
   const currnetMap = useRef(null);
 
   const popupContent = (hotel) =>
@@ -26,18 +27,31 @@ export default function Map({ viewX = 41.3874, viewY = 2.168, hotelsList }) {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     }).addTo(map);
 
-    hotelsList.forEach((hotel) => {
-      const popup = new Popup({
-        className: `${styles.popupContentBlock} ${styles.popupContentBlockWrapper} ${styles.tip}`,
-        closeButton: false,
-        closeOnClick: false,
-        closeOnEscapeKey: false,
-        autoClose: false,
-      })
-        .setLatLng([hotel.location.lat, hotel.location.lng])
-        .setContent(popupContent(hotel))
-        .addTo(map);
-    });
+    if (chosedHotel) {
+      const customIcon = new DivIcon({
+        html: renderToStaticMarkup(<MapPin />),
+        className: styles.customMarker,
+        iconSize: [46, 59],
+        iconAnchor: [23, 59],
+      });
+
+      const marker = new Marker([chosedHotel.location.lat, chosedHotel.location.lng], { icon: customIcon }).addTo(map);
+    }
+
+    if (hotelsList) {
+      hotelsList.forEach((hotel) => {
+        const popup = new Popup({
+          className: `${styles.popupContentBlock} ${styles.popupContentBlockWrapper} ${styles.tip}`,
+          closeButton: false,
+          closeOnClick: false,
+          closeOnEscapeKey: false,
+          autoClose: false,
+        })
+          .setLatLng([hotel.location.lat, hotel.location.lng])
+          .setContent(popupContent(hotel))
+          .addTo(map);
+      });
+    }
 
     return () => {
       map.remove();
