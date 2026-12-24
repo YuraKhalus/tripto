@@ -6,6 +6,7 @@ import Heart from '../../icons/Heart';
 import styles from './Map.module.css';
 import Dolar from '../../icons/Dolar';
 import MapPin from '../../icons/MapPin';
+import Cross from '../../icons/Cross';
 
 export default function Map({
   viewX = 41.3874,
@@ -68,10 +69,15 @@ export default function Map({
   }, []);
 
   return (
-    <div
-      className={`${styles.map} ${styles.control} ${styles.controlZoomButtons} ${styles.controlZoomInButton}`}
-      ref={currnetMap}
-      style={{ height: '400px' }}
-    />
+    <div className={styles.mapBlock}>
+      <div
+        className={`${styles.map} ${styles.control} ${styles.controlZoomButtons} ${styles.controlZoomInButton} ${styles.controlZoomButtonsOut} ${styles.controlZoomButtonsIn}`}
+        ref={currnetMap}
+        style={{ height: '400px' }}
+      ></div>
+      <div className={styles.cross}>
+        <Cross size={25} color="black" />
+      </div>
+    </div>
   );
 }

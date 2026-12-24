@@ -1,5 +1,9 @@
 .map {
   border-radius: var(--radius-16);
+  z-index: 1;
+}
+.mapBlock {
+  position: relative;
 }
 
 .popupContentBlockWrapper :global(.leaflet-popup-content-wrapper) {
@@ -40,6 +44,7 @@
 .control :global(.leaflet-top.leaflet-left) {
   left: auto;
   right: var(--space-16);
+  top: 66px;
 }
 
 .controlZoomButtons :global(.leaflet-control-zoom) {
@@ -47,4 +52,31 @@
   border: none;
   overflow: hidden;
   border-radius: var(--radius-32);
+  width: 40px;
+}
+.controlZoomButtonsOut :global(.leaflet-control-zoom-out) {
+  width: 40px;
+  height: 40px;
+}
+.controlZoomButtonsIn :global(.leaflet-control-zoom-in) {
+  width: 40px;
+  height: 40px;
+}
+
+.cross {
+  border-radius: var(--radius-full);
+  width: 40px;
+  height: 40px;
+  padding: calc(var(--space-8) - 0.5px);
+  left: auto;
+  right: var(--space-16);
+  top: calc(var(--space-8) + 4px);
+  position: absolute;
+  z-index: 2;
+  cursor: pointer;
+  background-color: var(--color-bg);
+}
+
+.cross:hover {
+  background-color: var(--color-neutral-50);
 }
