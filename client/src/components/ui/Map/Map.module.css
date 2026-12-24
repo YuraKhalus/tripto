@@ -80,3 +80,7 @@
 .cross:hover {
   background-color: var(--color-neutral-50);
 }
+
+.closed {
+  display: none;
+}

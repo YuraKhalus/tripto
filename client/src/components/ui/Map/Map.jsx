@@ -14,6 +14,8 @@ export default function Map({
   hotelsList = null,
   chosedHotel = null,
   isSmall = false,
+  isClosed,
+  onClick,
 }) {
   const currnetMap = useRef(null);
 
@@ -69,13 +71,13 @@ export default function Map({
   }, []);
 
   return (
-    <div className={styles.mapBlock}>
+    <div className={`${styles.mapBlock} ${isClosed ? styles.closed : null}`}>
       <div
         className={`${styles.map} ${styles.control} ${styles.controlZoomButtons} ${styles.controlZoomInButton} ${styles.controlZoomButtonsOut} ${styles.controlZoomButtonsIn}`}
         ref={currnetMap}
         style={{ height: '400px' }}
       ></div>
-      <div className={styles.cross}>
+      <div onClick={onClick} className={styles.cross}>
         <Cross size={25} color="black" />
       </div>
     </div>
