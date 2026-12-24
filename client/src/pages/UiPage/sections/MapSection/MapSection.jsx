@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Map from '../../../../components/ui/Map/Map';
 import { Button } from '../../../../components/ui/Button/Button';
 import styles from './MapSection.module.css';
+import { Frame } from '../../Frame/Frame';
 
 const SAMPLE_LISTINGS = [
   {
@@ -54,17 +55,19 @@ const SAMPLE_LISTINGS = [
 export default function MapSection() {
   const [isClosed, setIsClosed] = useState(true);
   return (
-    <div className={styles.mapsBlock}>
-      <div>
-        <Button className={styles.openMapButton} size="sm" onClick={() => setIsClosed(!isClosed)}>
-          Open a map
-        </Button>
-        <Map chosedHotel={SAMPLE_LISTINGS[0]} isClosed={isClosed} onClick={setIsClosed} />
-      </div>
+    <Frame title={'Map'}>
+      <div className={styles.mapsBlock}>
+        <div>
+          <Button className={styles.openMapButton} size="sm" onClick={() => setIsClosed(!isClosed)}>
+            Open a map
+          </Button>
+          <Map chosedHotel={SAMPLE_LISTINGS[0]} isClosed={isClosed} onClick={setIsClosed} />
+        </div>
 
-      <Map chosedHotel={SAMPLE_LISTINGS[0]} />
-      <Map chosedHotel={SAMPLE_LISTINGS[0]} isSmall={true} />
-      <Map hotelsList={SAMPLE_LISTINGS} isSmall={true} />
-    </div>
+        <Map chosedHotel={SAMPLE_LISTINGS[0]} />
+        <Map chosedHotel={SAMPLE_LISTINGS[0]} isSmall={true} />
+        <Map hotelsList={SAMPLE_LISTINGS} isSmall={true} />
+      </div>
+    </Frame>
   );
 }
