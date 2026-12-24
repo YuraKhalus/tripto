@@ -7,7 +7,13 @@ import styles from './Map.module.css';
 import Dolar from '../../icons/Dolar';
 import MapPin from '../../icons/MapPin';
 
-export default function Map({ viewX = 41.3874, viewY = 2.168, hotelsList = null, chosedHotel = null }) {
+export default function Map({
+  viewX = 41.3874,
+  viewY = 2.168,
+  hotelsList = null,
+  chosedHotel = null,
+  isSmall = false,
+}) {
   const currnetMap = useRef(null);
 
   const popupContent = (hotel) =>
@@ -28,11 +34,14 @@ export default function Map({ viewX = 41.3874, viewY = 2.168, hotelsList = null,
     }).addTo(map);
 
     if (chosedHotel) {
+      const height = isSmall ? 28 : 54;
+      const width = isSmall ? 24 : 45;
+
       const customIcon = new DivIcon({
-        html: renderToStaticMarkup(<MapPin />),
+        html: renderToStaticMarkup(<MapPin width={width} height={height} />),
         className: styles.customMarker,
-        iconSize: [46, 59],
-        iconAnchor: [23, 59],
+        iconSize: [width, height],
+        iconAnchor: [width / 2, height],
       });
 
       const marker = new Marker([chosedHotel.location.lat, chosedHotel.location.lng], { icon: customIcon }).addTo(map);
