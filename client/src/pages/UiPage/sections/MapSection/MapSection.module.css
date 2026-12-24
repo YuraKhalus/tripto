@@ -1,0 +1,10 @@
+.openMapButton {
+  margin-bottom: 15px;
+}
+
+.mapsBlock {
+  display: flex;
+  gap: 15px;
+  flex-direction: column;
+  flex: 1 0 auto;
+}
