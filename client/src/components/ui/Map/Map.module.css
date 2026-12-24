@@ -1,3 +1,7 @@
+.map {
+  border-radius: var(--radius-16);
+}
+
 .popupContentBlockWrapper :global(.leaflet-popup-content-wrapper) {
   background-color: var(--color-primary-500);
   color: var(--color-bg);
@@ -31,4 +35,16 @@
 .customMarker {
   background: transparent;
   border: none;
+}
+
+.control :global(.leaflet-top.leaflet-left) {
+  left: auto;
+  right: var(--space-16);
+}
+
+.controlZoomButtons :global(.leaflet-control-zoom) {
+  box-shadow: 0px 2px 20px 0px #0000001f;
+  border: none;
+  overflow: hidden;
+  border-radius: var(--radius-32);
 }

@@ -67,5 +67,11 @@ export default function Map({
     };
   }, []);
 
-  return <div className="" ref={currnetMap} style={{ height: '400px' }} />;
+  return (
+    <div
+      className={`${styles.map} ${styles.control} ${styles.controlZoomButtons} ${styles.controlZoomInButton}`}
+      ref={currnetMap}
+      style={{ height: '400px' }}
+    />
+  );
 }
